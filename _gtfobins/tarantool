@@ -1,0 +1,14 @@
+---
+functions:
+  inherit:
+  - comment: |-
+      Tarantool embeds a LuaJIT interpreter, and when started without arguments it opens an interactive Lua console.
+    contexts:
+      sudo:
+        code: |-
+          sudo tarantool
+      unprivileged:
+        code: |-
+          tarantool
+    from: lua
+...
