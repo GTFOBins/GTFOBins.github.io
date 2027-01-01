@@ -2,7 +2,8 @@
 functions:
   shell:
   - code: |-
-      sudo screenfetch -o 'distro=;/bin/sh;'
+      screenfetch -o 'distro=;exec /bin/sh;'
     contexts:
       sudo:
+      unprivileged:
 ...
