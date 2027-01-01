@@ -1,0 +1,24 @@
+---
+comment: Maven is a build automation tool. Its exec-maven-plugin can execute arbitrary external commands.
+functions:
+  shell:
+    - comment: Spawn an interactive shell via the exec-maven-plugin. Requires network access if the plugin is not cached in the local ~/.m2 repository.
+      version: Maven 3.x
+      code: |-
+        mvn org.codehaus.mojo:exec-maven-plugin:3.1.0:exec -Dexec.executable=/bin/sh -f /path/to/pom.xml
+      contexts:
+        sudo:
+          comment: The -D flags are JVM system properties, not environment variables, so env_reset does not block them.
+          code: |-
+            sudo /usr/bin/mvn org.codehaus.mojo:exec-maven-plugin:3.1.0:exec -Dexec.executable=/bin/sh -f /path/to/pom.xml
+        unprivileged:
+  command:
+    - comment: Execute a single command via the exec-maven-plugin.
+      code: |-
+        mvn org.codehaus.mojo:exec-maven-plugin:3.1.0:exec -Dexec.executable=/bin/sh -Dexec.args="-c /path/to/command" -f /path/to/pom.xml
+      contexts:
+        sudo:
+          code: |-
+            sudo /usr/bin/mvn org.codehaus.mojo:exec-maven-plugin:3.1.0:exec -Dexec.executable=/bin/sh -Dexec.args="-c /path/to/command" -f /path/to/pom.xml
+        unprivileged:
+...
