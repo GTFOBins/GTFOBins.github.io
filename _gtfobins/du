@@ -5,8 +5,7 @@ functions:
     code: |-
       du --files0-from=/path/to/input-file
     comment: |-
-      du will open and parse the file as a NUL-delimited list of paths.
-      File contents are leaked as error messages in stderr `du: cannot access '<file contents>': File name too long`
+      The file is parsed as a NUL-delimited list of paths, and leaked as error messages to stderr.
     contexts:
       sudo:
       suid:
