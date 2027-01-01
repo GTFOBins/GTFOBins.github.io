@@ -1,0 +1,13 @@
+---
+functions:
+  file-read:
+  - binary: false
+    code: |-
+      du --files0-from=/path/to/input-file
+    comment: |-
+      The file is parsed as a NUL-delimited list of paths, and leaked as error messages to stderr.
+    contexts:
+      sudo:
+      suid:
+      unprivileged:
+...
