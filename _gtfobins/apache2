@@ -21,7 +21,8 @@ functions:
       unprivileged:
   library-load:
   - code: |-
-      /usr/sbin/apache2 -C 'Define APACHE_RUN_DIR /' -C 'LoadModule shell /path/to/lib.so'
+      apache2 -C 'Define APACHE_RUN_DIR /' -C 'LoadModule shell /path/to/lib.so'
     contexts:
       sudo:
+      unprivileged:
 ...
