@@ -1,0 +1,10 @@
+---
+functions:
+  command:
+  - comment: |-
+      The `eval` subcommand evaluates an Erlang expression on the target node, so `os:cmd` can be used to run system commands and get their output back. The RabbitMQ node must be running and the Erlang cookie must be readable by the user. The expression is evaluated inside the node, so the command runs as the user the node runs as (usually `rabbitmq`), not as the caller.
+    contexts:
+      sudo:
+        code: |-
+          sudo rabbitmqctl eval 'os:cmd("/path/to/command")'
+...
