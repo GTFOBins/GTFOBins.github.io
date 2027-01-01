@@ -1,0 +1,5 @@
+{
+  "files.associations": {
+    "**/_gtfobins/*": "yaml"
+  }
+}

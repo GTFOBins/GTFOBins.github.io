@@ -1,7 +1,8 @@
 ---
 functions:
   file-read:
-  - code: |-
+  - binary: false
+    code: |-
       bc -s /path/to/input-file
       quit
     comment: |-

