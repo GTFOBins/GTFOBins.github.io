@@ -1,0 +1,8 @@
+---
+functions:
+  shell:
+  - code: |-
+      runuser -u root -- /bin/sh
+    contexts:
+      sudo:
+...
