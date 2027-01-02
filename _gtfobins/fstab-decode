@@ -1,0 +1,13 @@
+---
+functions:
+  shell:
+  - code: |-
+      fstab-decode /bin/sh
+    contexts:
+      sudo:
+      suid:
+        code: |-
+          fstab-decode /bin/sh -p
+        shell: false
+      unprivileged:
+...
