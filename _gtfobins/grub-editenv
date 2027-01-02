@@ -1,0 +1,13 @@
+---
+functions:
+  file-write:
+  - code: |-
+      grub-editenv /path/to/output-file create
+      grub-editenv /path/to/output-file set data=DATA
+    comment: |-
+      The file is overwritten with a GRUB environment block: a fixed header, `name=value` lines, and `#` padding up to 1024 bytes.
+    contexts:
+      sudo:
+      suid:
+      unprivileged:
+...
